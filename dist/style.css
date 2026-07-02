@@ -1,0 +1,56 @@
+crazygl-hero[data-crazygl="vortex-particle-sphere"] {
+	canvas.crazygl-vortex-canvas {
+		display: block;
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	crazygl-stage {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		overflow: hidden;
+	}
+
+	/* Content sits above the canvas. Managed-width is honored by the core;
+	   the wrapper injects the user's chosen font on the root. The copy is
+	   anchored so it can live beside the off-centre sphere. */
+	crazygl-content {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		pointer-events: none;
+		padding-inline: clamp(1.25rem, 4vw, 4rem);
+
+		.crazygl-vortex-copy {
+			max-width: min(540px, 52vw);
+			color: rgba(255, 255, 255, 0.96);
+			text-shadow:
+				0 1px 0 rgba(255, 255, 255, 0.08),
+				0 4px 30px rgba(0, 0, 0, 0.7),
+				0 0 80px rgba(0, 0, 0, 0.6);
+			pointer-events: auto;
+
+			crazygl-heading,
+			h1 {
+				color: #fff;
+				font-weight: 600;
+				letter-spacing: -0.02em;
+				line-height: 1.03;
+				margin: 0 0 0.55em;
+			}
+
+			crazygl-subheading,
+			p {
+				color: rgba(255, 255, 255, 0.74);
+				line-height: 1.55;
+				margin: 0;
+				max-width: 40ch;
+			}
+		}
+	}
+}

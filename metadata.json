@@ -1,0 +1,260 @@
+{
+  "name": "Vortex Particle Sphere",
+  "slug": "vortex-particle-sphere",
+  "version": 1,
+  "description": "Thousands of small white dots are spread evenly over a sphere with a Fibonacci spiral, then a vortex field swirls and pulls them toward a focal point \u2014 they spiral, streak, and bunch up like matter falling into an accretion disc. Crisp, monochrome, and scientific on pure black.",
+  "dependencies": [
+    "three"
+  ],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "3d",
+    "particles",
+    "sphere",
+    "vortex",
+    "accretion",
+    "fibonacci",
+    "monochrome",
+    "scientific",
+    "three",
+    "premium"
+  ],
+  "category": "Premium",
+  "featured": true,
+  "dateCreated": 1781913600000,
+  "poster": "/images/heroes/vortex-particle-sphere.png",
+  "install": {
+    "package": "@crazygl/hero-vortex-particle-sphere"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1180,
+    "managedHeight": true,
+    "defaultHeight": 760,
+    "styleInheritance": "none",
+    "usesCanvas": true,
+    "usesWebGL": true,
+    "usesThree": true,
+    "pointerTracking": true,
+    "resizeTracking": true,
+    "scrollTracking": false,
+    "supportsImages": false,
+    "supportsTransparency": true,
+    "interactive": true,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "pointer",
+      "none"
+    ],
+    "interactivity": "pointer"
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Content",
+        "fields": [
+          {
+            "id": "contentType",
+            "label": "Content Type",
+            "type": "select",
+            "default": "heading",
+            "options": [
+              {
+                "label": "Heading",
+                "value": "heading"
+              },
+              {
+                "label": "Two Columns",
+                "value": "two-columns"
+              },
+              {
+                "label": "Custom",
+                "value": "custom"
+              }
+            ]
+          },
+          {
+            "id": "heading",
+            "label": "Heading",
+            "type": "text",
+            "default": "Pull the future forward.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "subheading",
+            "label": "Subheading",
+            "type": "textarea",
+            "default": "Thousands of points spread evenly across a sphere, then a vortex field swirls and pulls them toward a single focus \u2014 like matter spiralling into an accretion disc.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "column1",
+            "label": "Column 1",
+            "type": "node",
+            "default": "<h2>Even by design</h2><p>Every point sits on a Fibonacci spiral, so the sphere is uniformly dense \u2014 no clumps, no poles, no seams.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "column2",
+            "label": "Column 2",
+            "type": "node",
+            "default": "<h2>Pulled into a vortex</h2><p>A swirl field rotates the points tangentially and drags them toward a moving focus, so they streak and bunch like an accretion flow.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "content",
+            "label": "Content",
+            "type": "node",
+            "default": "<h1>Pull the future forward.</h1>",
+            "showWhen": {
+              "contentType": "custom"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Particles",
+        "fields": [
+          {
+            "id": "particleCount",
+            "label": "Particle count",
+            "type": "slider",
+            "default": 6000,
+            "min": 1000,
+            "max": 10000,
+            "step": 100,
+            "description": "How many dots cover the sphere. 4000\u20137000 reads dense and scientific; below 2000 it thins out, above 9000 the streaks merge into haze."
+          },
+          {
+            "id": "pointSize",
+            "label": "Dot size",
+            "type": "slider",
+            "default": 1.6,
+            "min": 0.5,
+            "max": 4,
+            "step": 0.05,
+            "unit": "px",
+            "description": "Base size of each dot before depth attenuation. 1.4\u20132 keeps them crisp; above 3 they start to feel chunky."
+          },
+          {
+            "id": "dotColor",
+            "label": "Dot colour",
+            "type": "color",
+            "default": "#e8e8ec",
+            "description": "Colour of the points. Soft white reads as the WorldQuant look; a tint pushes it toward sci-fi."
+          }
+        ]
+      },
+      {
+        "label": "Motion",
+        "fields": [
+          {
+            "id": "rotateSpeed",
+            "label": "Rotation speed",
+            "type": "slider",
+            "default": 0.15,
+            "min": 0,
+            "max": 1,
+            "step": 0.01,
+            "description": "How fast the whole sphere slowly turns. 0.15\u20130.3 is a calm scientific drift; 0 freezes the rotation but the vortex still flows."
+          },
+          {
+            "id": "vortexStrength",
+            "label": "Vortex strength",
+            "type": "slider",
+            "default": 0.23,
+            "min": 0,
+            "max": 2,
+            "step": 0.01,
+            "description": "How hard the points are pulled and streaked toward the focus. 0 = a clean static sphere; 1 = strong accretion pull; 2 = aggressive collapse."
+          },
+          {
+            "id": "vortexTightness",
+            "label": "Vortex tightness",
+            "type": "slider",
+            "default": 1,
+            "min": 0.2,
+            "max": 3,
+            "step": 0.01,
+            "description": "How focused the pull is. Low values swirl a wide region of the sphere; high values draw a narrow, tightly-wound funnel into the focus."
+          }
+        ]
+      },
+      {
+        "label": "Look",
+        "fields": [
+          {
+            "id": "glow",
+            "label": "Glow",
+            "type": "slider",
+            "default": 0.67,
+            "min": 0,
+            "max": 2,
+            "step": 0.01,
+            "description": "Additive bloom around each dot. 0 = hard pinpoints; 0.6\u20131 gives them a soft scientific halo; 2 blooms into streaks."
+          },
+          {
+            "id": "pointerGlow",
+            "label": "Pointer glow",
+            "type": "slider",
+            "default": 0.2,
+            "min": 0,
+            "max": 2,
+            "step": 0.02,
+            "description": "Strength of the glowing lens that tracks the cursor over the sphere (the pointer no longer affects rotation)."
+          },
+          {
+            "id": "sphereScale",
+            "label": "Sphere size",
+            "type": "slider",
+            "default": 1.12,
+            "min": 0.5,
+            "max": 1.6,
+            "step": 0.01,
+            "description": "Overall size of the sphere in frame."
+          },
+          {
+            "id": "positionX",
+            "label": "Horizontal position",
+            "type": "slider",
+            "default": 1.6,
+            "min": -2,
+            "max": 2,
+            "step": 0.05,
+            "unit": "world",
+            "description": "Shifts the sphere left or right so the heading copy can sit beside it."
+          }
+        ]
+      },
+      {
+        "label": "Backdrop",
+        "fields": [
+          {
+            "id": "transparent",
+            "label": "Transparent background",
+            "type": "toggle",
+            "default": false
+          },
+          {
+            "id": "backgroundColor",
+            "label": "Background colour",
+            "type": "color",
+            "default": "#000000",
+            "showWhen": {
+              "transparent": false
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

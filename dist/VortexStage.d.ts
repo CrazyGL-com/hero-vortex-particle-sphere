@@ -1,0 +1,22 @@
+import * as React from 'react';
+export type VortexStageProps = {
+    particleCount: number;
+    pointSize: number;
+    dotColor: string;
+    rotateSpeed: number;
+    vortexStrength: number;
+    vortexTightness: number;
+    glow: number;
+    sphereScale: number;
+    positionX: number;
+    pointerGlow: number;
+    backgroundColor: string;
+    transparent: boolean;
+    pointerX: number;
+    pointerY: number;
+    pointerActive: boolean;
+    isStatic: boolean;
+    reducedMotion: boolean;
+    rootRef: React.RefObject<HTMLElement>;
+};
+export default function VortexStage(props: VortexStageProps): import("react/jsx-runtime").JSX.Element;
